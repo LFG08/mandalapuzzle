@@ -84,3 +84,15 @@ Checks all 18 word/element puzzles by scrolling to the page’s far edge and
 zooming out repeatedly with wheel events. The visible artwork must reach every
 viewport edge, including when repeated wheel events hit the minimum zoom.
 Uses `TEST_ORIGIN` and `CHROMIUM_BINARY` like the other browser checks.
+
+## Guide-only word lists
+
+```sh
+node tests/word-list-guide.cjs
+```
+
+Checks all 18 word/element puzzles: clicking list entries must not change found
+answers, answer overlays, counters, or saved progress. The default origin is
+`http://localhost:3000`; override with `TEST_ORIGIN` and `CHROMIUM_BINARY`.
+The Firefox suite also checks that Wasteland list clicks cannot mark or unmark
+an answer, while its artwork targets still update saved progress.

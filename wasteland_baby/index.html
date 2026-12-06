@@ -518,8 +518,22 @@ localStorage.setItem("WASTELAND_BABY_selectedOverlay", currentOverlay);
 
 const menuItems={};
 
+function findAreaByWord(word){
+return Array.from(document.querySelectorAll("map[name='image-map'] area")).find(area =>
+  (area.getAttribute("onclick") || "").includes("'" + word + "'"));
+}
+
 document.querySelectorAll("#wordList li").forEach(li=>{
 menuItems[li.id]=li;
+li.addEventListener("click", e => {
+if(e.button !== 0) return;
+const word = li.id.replace("menu-", "");
+const area = findAreaByWord(word);
+if(area){
+toggleAnswer(area, word);
+window.PuzzleHints.centerArea(area);
+}
+});
 li.addEventListener("contextmenu", e => {
 e.preventDefault();
 let word = li.id.replace("menu-", "");
@@ -528,8 +542,7 @@ if(regionId){
 li.dataset.hintLevel = "1";
 saveHints();
 showRegionHint(regionId);
-const area = Array.from(document.querySelectorAll("map[name='image-map'] area")).find(area =>
-  (area.getAttribute("onclick") || "").includes("'" + word + "'"));
+const area = findAreaByWord(word);
 window.PuzzleHints.centerArea(area);
 }
 });

@@ -377,20 +377,20 @@ disponível no
 <!-- ================= IMAGE MAP ================= -->
 
 <map name="image-map">
-<area alt="Sunlight" coords="190,130,310,130,310,205,190,205" shape="poly" onclick="toggleAnswer(this,'Sunlight');return false;">
-<area alt="Movement" coords="912,45,1005,45,1005,125,912,125" shape="poly" onclick="toggleAnswer(this,'Movement');return false;">
-<area alt="Almost" coords="1640,0,1810,0,1810,115,1640,115" shape="poly" onclick="toggleAnswer(this,'Almost');return false;">
-<area alt="Be" coords="1875,40,2010,40,2010,175,1875,175" shape="poly" onclick="toggleAnswer(this,'Be');return false;">
-<area alt="Sing" coords="550,630,610,630,610,690,550,690" shape="poly" onclick="toggleAnswer(this,'Sing');return false;">
-<area alt="Talk" coords="1360,550,1415,550,1415,605,1360,605" shape="poly" onclick="toggleAnswer(this,'Talk');return false;">
-<area alt="Would That I" coords="500,1030,645,1030,645,1110,500,1110" shape="poly" onclick="toggleAnswer(this,'WouldThatI');return false;">
-<area alt="No Plan" coords="920,1015,1005,1015,1005,1070,920,1070" shape="poly" onclick="toggleAnswer(this,'NoPlan');return false;">
-<area alt="As It Was" coords="1145,1080,1215,1080,1215,1200,1145,1200" shape="poly" onclick="toggleAnswer(this,'AsItWas');return false;">
-<area alt="Wasteland, Baby!" coords="1875,1060,1955,1060,1955,1180,1875,1180" shape="poly" onclick="toggleAnswer(this,'WastelandBaby');return false;">
-<area alt="Nobody" coords="420,1610,510,1610,510,1675,420,1675" shape="poly" onclick="toggleAnswer(this,'Nobody');return false;">
-<area alt="Nina Cried Power" coords="0,1755,55,1755,55,1965,0,1965" shape="poly" onclick="toggleAnswer(this,'NinaCriedPower');return false;">
-<area alt="Diner &amp; Diatribes" coords="835,1710,960,1710,960,1880,835,1880" shape="poly" onclick="toggleAnswer(this,'DinerDiatribes');return false;">
-<area alt="Shrike" coords="1715,1830,1880,1830,1880,1950,1715,1950" shape="poly" onclick="toggleAnswer(this,'Shrike');return false;">
+<area alt="Be" coords="1994,165,1952,183,1900,167,1872,98,1916,40,1934,35,1979,53,2010,113,2008,147" shape="poly" onclick="toggleAnswer(this,'Be');return false;">
+<area alt="Nobody" coords="468,1644,39" shape="circle" onclick="toggleAnswer(this,'Nobody');return false;">
+<area alt="Shrike" coords="1726,1854,1717,1899,1744,1939,1791,1937,1829,1939,1865,1935,1888,1884,1834,1839,1738,1837" shape="poly" onclick="toggleAnswer(this,'Shrike');return false;">
+<area alt="Dinner &amp; Diatribes" coords="866,1723,859,1756,830,1781,848,1819,872,1835,912,1877,961,1877,970,1844,955,1794,944,1763,915,1738,890,1716" shape="poly" onclick="toggleAnswer(this,'DinerDiatribes');return false;">
+<area alt="Nina Cried Power" coords="0,1759,16,1768,47,1796,54,1819,54,1863,52,1904,34,1944,-2,1967" shape="poly" onclick="toggleAnswer(this,'NinaCriedPower');return false;">
+<area alt="Almost" coords="1650,-1,1655,46,1666,79,1726,111,1780,104,1816,53,1807,1" shape="poly" onclick="toggleAnswer(this,'Almost');return false;">
+<area alt="Sunlight" coords="248,133,206,122,179,154,213,207,286,218,344,183,329,153,291,120" shape="poly" onclick="toggleAnswer(this,'Sunlight');return false;">
+<area alt="Sing" coords="566,627,546,679,597,686,606,646" shape="poly" onclick="toggleAnswer(this,'Sing');return false;">
+<area alt="No Plan" coords="1013,1049,973,1027,931,1019,918,1040,942,1069,980,1080,999,1073" shape="poly" onclick="toggleAnswer(this,'NoPlan');return false;">
+<area alt="As It Was" coords="1146,1082,1144,1113,1162,1163,1182,1205,1215,1201,1221,1157,1190,1106,1173,1084" shape="poly" onclick="toggleAnswer(this,'AsItWas');return false;">
+<area alt="Movement" coords="955,73,936,88,947,119,988,123,1006,114,1010,97,991,82,969,75" shape="poly" onclick="toggleAnswer(this,'Movement');return false;">
+<area alt="Wasteland, Baby!" coords="1897,1069,1895,1102,1875,1152,1877,1174,1937,1174,1959,1137,1963,1102,1939,1071" shape="poly" onclick="toggleAnswer(this,'WastelandBaby');return false;">
+<area alt="Talk" coords="1359,572,1375,592,1412,599,1421,581,1403,557,1375,559" shape="poly" onclick="toggleAnswer(this,'Talk');return false;">
+<area alt="Would That I" coords="650,1056,593,1107,541,1118,497,1076,499,1050,543,1032,580,1036,635,1028" shape="poly" onclick="toggleAnswer(this,'WouldThatI');return false;">
 </map>
 
 <!-- ================= SCRIPT ================= -->
@@ -404,8 +404,9 @@ const hintStorageKey = "WASTELAND_BABY_wordHints";
 const baseMandalaSize = 2048;
 const areaRegionMap = {};
 
-function computeAreaRegion(coordsText){
+function computeAreaRegion(coordsText, shape){
 let coords = coordsText.split(",").map(Number).filter(n => !Number.isNaN(n));
+if(shape === "circle") return Math.min(3, Math.floor(coords[1] / (baseMandalaSize / 3)) + 1);
 if(coords.length < 4) return 2;
 let ys = [];
 for(let i=1;i<coords.length;i+=2){
@@ -525,15 +526,6 @@ return Array.from(document.querySelectorAll("map[name='image-map'] area")).find(
 
 document.querySelectorAll("#wordList li").forEach(li=>{
 menuItems[li.id]=li;
-li.addEventListener("click", e => {
-if(e.button !== 0) return;
-const word = li.id.replace("menu-", "");
-const area = findAreaByWord(word);
-if(area){
-toggleAnswer(area, word);
-window.PuzzleHints.centerArea(area);
-}
-});
 li.addEventListener("contextmenu", e => {
 e.preventDefault();
 let word = li.id.replace("menu-", "");
@@ -552,7 +544,7 @@ document.querySelectorAll("area").forEach(area => {
 let onclickText = area.getAttribute("onclick") || "";
 let match = onclickText.match(/'([^']+)'/);
 if(!match) return;
-areaRegionMap[match[1]] = computeAreaRegion(area.coords || "");
+areaRegionMap[match[1]] = computeAreaRegion(area.coords || "", area.shape);
 });
 
 /* ===== answer highlights ===== */
@@ -617,7 +609,9 @@ points.push(coords[i]+"px "+coords[i+1]+"px");
 
 let clip = document.createElement("div");
 clip.className = "answerClip";
-clip.style.clipPath = "polygon(" + points.join(",") + ")";
+clip.style.clipPath = area.shape === "circle"
+  ? `circle(${coords[2]}px at ${coords[0]}px ${coords[1]}px)`
+  : "polygon(" + points.join(",") + ")";
 clip.style.backgroundImage = "url('" + currentOverlay + "')";
 
 const answersOverlay = document.getElementById("answersOverlay");

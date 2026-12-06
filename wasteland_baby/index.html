@@ -525,15 +525,6 @@ return Array.from(document.querySelectorAll("map[name='image-map'] area")).find(
 
 document.querySelectorAll("#wordList li").forEach(li=>{
 menuItems[li.id]=li;
-li.addEventListener("click", e => {
-if(e.button !== 0) return;
-const word = li.id.replace("menu-", "");
-const area = findAreaByWord(word);
-if(area){
-toggleAnswer(area, word);
-window.PuzzleHints.centerArea(area);
-}
-});
 li.addEventListener("contextmenu", e => {
 e.preventDefault();
 let word = li.id.replace("menu-", "");

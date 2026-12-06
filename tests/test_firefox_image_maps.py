@@ -106,28 +106,23 @@ class FirefoxImageMaps(unittest.TestCase):
         self.assertNotEqual(first_count, len(self.driver.find_elements(By.CSS_SELECTOR, "map area")))
         self.check_targets()
 
-    def test_wasteland_word_list_clicks(self):
+    def test_wasteland_word_list_is_a_guide(self):
         driver = self.driver
         driver.get(self.base + "wasteland_baby/")
         driver.execute_script("localStorage.clear()")
         driver.refresh()
         no_plan = driver.find_element(By.ID, "menu-NoPlan")
         no_plan.click()
-        self.assertIn("found", no_plan.get_attribute("class"))
-        self.assertEqual(driver.find_element(By.ID, "counter").text, "1 / 14")
-        self.assertEqual(len(driver.find_elements(By.CSS_SELECTOR, ".answerClip.visible")), 1)
-        driver.refresh()
-        no_plan = driver.find_element(By.ID, "menu-NoPlan")
-        self.assertIn("found", no_plan.get_attribute("class"))
-        no_plan.click()
         self.assertNotIn("found", no_plan.get_attribute("class"))
         self.assertEqual(driver.find_element(By.ID, "counter").text, "0 / 14")
-        driver.find_element(By.CSS_SELECTOR, ".panel-options summary").click()
-        driver.find_element(By.ID, "toggleClickMode").click()
-        driver.find_element(By.CSS_SELECTOR, ".panel-options summary").click()
-        no_plan.click()
+        self.assertEqual(len(driver.find_elements(By.CSS_SELECTOR, ".answerClip.visible")), 0)
+        # Only the artwork target may find an answer.
+        driver.execute_script("document.querySelector('area[alt=\"No Plan\"]').click()")
+        self.assertIn("found", no_plan.get_attribute("class"))
         no_plan.click()
         self.assertIn("found", no_plan.get_attribute("class"))
+        driver.refresh()
+        self.assertIn("found", driver.find_element(By.ID, "menu-NoPlan").get_attribute("class"))
 
     def test_keyboard_and_saved_progress(self):
         self.prepare("losgatos/index.html")

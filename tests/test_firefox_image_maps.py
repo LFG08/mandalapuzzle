@@ -106,6 +106,19 @@ class FirefoxImageMaps(unittest.TestCase):
         self.assertNotEqual(first_count, len(self.driver.find_elements(By.CSS_SELECTOR, "map area")))
         self.check_targets()
 
+    def test_wasteland_supplied_map(self):
+        self.prepare("wasteland_baby/index.html")
+        self.check_targets()
+        driver = self.driver
+        nobody = driver.find_element(By.CSS_SELECTOR, 'area[alt="Nobody"]')
+        self.assertEqual(nobody.get_attribute("shape"), "circle")
+        self.assertEqual(nobody.get_attribute("coords"), "468,1644,39")
+        driver.execute_script("arguments[0].click()", nobody)
+        clip = driver.find_element(By.CSS_SELECTOR, ".answerClip.visible")
+        self.assertIn("circle(39px at 468px 1644px)", clip.get_attribute("style"))
+        driver.execute_script("document.getElementById('menu-Nobody').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))")
+        self.assertIn("active", driver.find_element(By.ID, "regionHint-3").get_attribute("class"))
+
     def test_wasteland_word_list_is_a_guide(self):
         driver = self.driver
         driver.get(self.base + "wasteland_baby/")

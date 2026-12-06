@@ -96,3 +96,14 @@ answers, answer overlays, counters, or saved progress. The default origin is
 `http://localhost:3000`; override with `TEST_ORIGIN` and `CHROMIUM_BINARY`.
 The Firefox suite also checks that Wasteland list clicks cannot mark or unmark
 an answer, while its artwork targets still update saved progress.
+
+## Wasteland startup checks
+
+```sh
+node tests/wasteland-startup.cjs
+```
+
+Delays a late page script and clicks the No Plan artwork before the window load
+event. Checks immediate selection, preserving existing progress during startup,
+merging restored answers, and tolerating malformed or unknown saved values.
+Defaults to `http://localhost:3000`; supports `TEST_ORIGIN` and `CHROMIUM_BINARY`.

@@ -400,6 +400,9 @@ disponível no
 /* prevent image dragging */
 document.addEventListener("dragstart", e=>e.preventDefault());
 
+// Match Cores: answer selection must work before the full page load event.
+let currentOverlay = "wasteland-gabarito.png";
+let isBootstrapping = true;
 const hintStorageKey = "WASTELAND_BABY_wordHints";
 const baseMandalaSize = 2048;
 const areaRegionMap = {};
@@ -487,6 +490,8 @@ overlaySelector.dispatchEvent(new Event("change"));
 /* load answers AFTER overlay is ready */
 loadProgress();
 loadHints();
+isBootstrapping = false;
+saveProgress();
 });
 
 /* ===== toggle mode ===== */
@@ -667,14 +672,16 @@ function loadProgress(){
 let saved = localStorage.getItem("wastelandBabyPuzzleProgress");
 if(!saved) return;
 
-let words = JSON.parse(saved);
+let words;
+try { words = JSON.parse(saved); } catch { return; }
+if(!Array.isArray(words)) return;
 
 isLoadingProgress = true;
+try {
 words.forEach(word => {
+if(typeof word !== "string") return;
 
-let area = document.querySelector(
-`area[onclick*="${word}"]`
-);
+let area = findAreaByWord(word);
 
 if(area){
 
@@ -686,7 +693,9 @@ toggleAnswer(area, word);
 }
 }
 });
+} finally {
 isLoadingProgress = false;
+}
 }
 
 /* ===== reset ===== */
@@ -816,6 +825,7 @@ document.body.classList.remove("dragging");
 /* ===== savePuzzleProgress ===== */
 
 function saveProgress(){
+if(isBootstrapping) return;
 
 localStorage.setItem(
 "wastelandBabyPuzzleProgress",

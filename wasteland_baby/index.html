@@ -24,6 +24,9 @@ transition:transform 0.25s ease;
 position:absolute;
 top:0;
 left:0;
+/* v3 is offset from the answer map; keep the map and gabarito at 0°. */
+transform:rotate(270deg);
+transform-origin:center;
 }
 
 /* ================= ANSWER OVERLAY ================= */
